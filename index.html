@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OptiBlack - Bubble.io Migration Capability Deck</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+            box-shadow: 0 0 30px rgba(0,0,0,0.3);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 3px solid #e9ecef;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+
+        .tab {
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            border: none;
+            background: none;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .tab:hover {
+            background: #e9ecef;
+            color: #333;
+        }
+
+        .tab.active {
+            background: #3498db;
+            color: white;
+            border-bottom: 3px solid #2980b9;
+        }
+
+        .content {
+            padding: 3rem;
+            min-height: 70vh;
+            line-height: 1.6;
+        }
+
+        .content-section {
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+            box-shadow: 0 10px 30px rgba(116, 185, 255, 0.3);
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .metric-card {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            border-left: 4px solid #3498db;
+            transition: transform 0.3s ease;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .metric-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #3498db;
+            display: block;
+        }
+
+        .phase-card {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .phase-card:hover {
+            border-color: #3498db;
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.2);
+        }
+
+        .phase-title {
+            color: #3498db;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: #3498db;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2rem;
+            padding-left: 2rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -1.5rem;
+            top: 0.5rem;
+            width: 12px;
+            height: 12px;
+            background: #3498db;
+            border-radius: 50%;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, #fd79a8 0%, #fdcb6e 100%);
+            color: white;
+            padding: 3rem;
+            text-align: center;
+            border-radius: 15px;
+            margin: 2rem 0;
+        }
+
+        .cta-button {
+            background: white;
+            color: #fd79a8;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .section-title {
+            color: #2c3e50;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 0.5rem;
+        }
+
+        .subsection-title {
+            color: #3498db;
+            font-size: 1.4rem;
+            margin: 1.5rem 0 1rem 0;
+            font-weight: 600;
+        }
+
+        ul {
+            margin: 1rem 0;
+            padding-left: 2rem;
+        }
+
+        li {
+            margin: 0.5rem 0;
+        }
+
+        .price-highlight {
+            background: linear-gradient(135deg, #00b894 0%, #00cec9 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 2rem 0;
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                padding: 1.5rem;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .tabs {
+                flex-direction: column;
+            }
+            
+            .tab {
+                text-align: center;
+            }
+        }
+
+        @media print {
+            .tabs, .floating-button, .progress-container { display: none !important; }
+            .content-section { display: block !important; page-break-after: always; }
+            .content { padding: 1rem !important; }
+            body { background: white !important; }
+            .container { box-shadow: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 OptiBlack Capability Deck</h1>
+            <p>Bubble.io Engagement Tool Migration & MarTech Transformation</p>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" onclick="showSection('overview', this)">📋 Overview</button>
+            <button class="tab" onclick="showSection('analysis', this)">📊 Current State</button>
+            <button class="tab" onclick="showSection('approach', this)">🛠️ Our Approach</button>
+            <button class="tab" onclick="showSection('timeline', this)">⏰ Timeline</button>
+            <button class="tab" onclick="showSection('investment', this)">💰 Investment</button>
+            <button class="tab" onclick="showSection('expertise', this)">⭐ Why OptiBlack</button>
+            <button class="tab" onclick="showSection('outcomes', this)">🎯 Expected Outcomes</button>
+            <button class="tab" onclick="showSection('next-steps', this)">🚀 Next Steps</button>
+        </div>
+
+        <div class="content">
+            <!-- Overview Section -->
+            <div class="content-section active" id="overview">
+                <h2 class="section-title">📋 Executive Summary</h2>
+                
+                <div class="highlight-box">
+                    <h3>🎯 Mission-Critical Migration</h3>
+                    <p>OptiBlack is uniquely positioned to execute Bubble.io's critical migration from Iterable to Customer.io, ensuring seamless continuity of your engagement operations while enhancing your martech capabilities.</p>
+                </div>
+
+                <div class="subsection-title">🔥 The Challenge</div>
+                <ul>
+                    <li><strong>⏰ Timeline-Critical:</strong> Iterable discontinuation requires completion by October end</li>
+                    <li><strong>📈 Complex Scale:</strong> 2.7M profiles in Iterable, 5M total users, 100K monthly additions</li>
+                    <li><strong>🎯 Mission-Critical Campaigns:</strong> 6 major customer journeys serving 1.3M active users</li>
+                    <li><strong>🔗 Multi-Channel Integration:</strong> Webhook integrations, Snowflake/Segment data sources</li>
+                </ul>
+
+                <div class="subsection-title">✅ Our Solution</div>
+                <p>Complete end-to-end migration and optimization of your engagement infrastructure, ensuring zero downtime and enhanced capabilities in Customer.io.</p>
+
+                <div class="cta-section">
+                    <h3>🚀 Ready to Transform Your MarTech Stack?</h3>
+                    <p>3-week delivery timeline • $8,000 investment • Zero downtime guarantee</p>
+                    <button class="cta-button">Let's Get Started!</button>
+                </div>
+            </div>
+
+            <!-- Current State Analysis -->
+            <div class="content-section" id="analysis">
+                <h2 class="section-title">📊 Current State Analysis</h2>
+
+                <div class="subsection-title">📈 Volume & Scale Overview</div>
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <span class="metric-number">2.7M</span>
+                        <div>Profiles in Iterable</div>
+                    </div>
+                    <div class="metric-card">
+                        <span class="metric-number">5M</span>
+                        <div>Total Users Overall</div>
+                    </div>
+                    <div class="metric-card">
+                        <span class="metric-number">1.3M</span>
+                        <div>Active Delivery List</div>
+                    </div>
+                    <div class="metric-card">
+                        <span class="metric-number">100K</span>
+                        <div>Monthly New Users</div>
+                    </div>
+                    <div class="metric-card">
+                        <span class="metric-number">25</span>
+                        <div>Total Templates</div>
+                    </div>
+                    <div class="metric-card">
+                        <span class="metric-number">6</span>
+                        <div>Major Journeys</div>
+                    </div>
+                </div>
+
+                <div class="subsection-title">🎯 Campaign Architecture</div>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h4>👋 Onboarding Journey</h4>
+                        <p>2-3 sub-journeys, 3-6 emails each</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>💬 Feedback Collection</h4>
+                        <p>Multi-touchpoint engagement flows</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>🆓 Free Trial Welcome</h4>
+                        <p>Conversion-focused sequences</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>🎉 New Plan Welcome</h4>
+                        <p>Activation and retention flows</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>🏆 Certification Programs</h4>
+                        <p>Educational engagement tracks</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>📈 Upsell Campaigns</h4>
+                        <p>Revenue optimization sequences</p>
+                    </div>
+                </div>
+
+                <div class="subsection-title">👥 Newsletter Segments</div>
+                <ul>
+                    <li><strong>👨‍💻 Developers:</strong> Technical content and updates</li>
+                    <li><strong>🚀 Founders:</strong> Business insights and growth strategies</li>
+                    <li><strong>🔨 Builders:</strong> Product development and tutorials</li>
+                </ul>
+
+                <div class="subsection-title">🔧 Technical Infrastructure</div>
+                <ul>
+                    <li><strong>🔗 Primary Integration:</strong> Webhook connectivity (Iterable → Bubble backend "Meta")</li>
+                    <li><strong>📊 Data Sources:</strong> Snowflake + Segment as sources of truth</li>
+                    <li><strong>⚡ Secondary Tools:</strong> Zapier functions (non-essential)</li>
+                    <li><strong>🚫 Current Gaps:</strong> No Smart Ingest or Amplitude Cohorts utilization</li>
+                </ul>
+            </div>
+
+            <!-- Our Approach -->
+            <div class="content-section" id="approach">
+                <h2 class="section-title">🛠️ Our Comprehensive Migration Approach</h2>
+
+                <div class="phase-card">
+                    <div class="phase-title">📋 Phase 1: Discovery & Planning (Week 1)</div>
+                    <div class="subsection-title">🔍 Data Architecture Assessment</div>
+                    <ul>
+                        <li>Complete audit of existing Iterable configuration</li>
+                        <li>Mapping of all customer journeys and email workflows</li>
+                        <li>Integration dependency analysis</li>
+                        <li>Customer.io platform optimization strategy</li>
+                    </ul>
+                    
+                    <div class="subsection-title">📐 Migration Blueprint Development</div>
+                    <ul>
+                        <li>Detailed migration timeline and milestone mapping</li>
+                        <li>Risk assessment and mitigation strategies</li>
+                        <li>Quality assurance testing protocols</li>
+                        <li>Rollback procedures and contingency planning</li>
+                    </ul>
+                </div>
+
+                <div class="phase-card">
+                    <div class="phase-title">🏗️ Phase 2: Infrastructure Setup (Week 1-2)</div>
+                    <div class="subsection-title">⚙️ Customer.io Environment Configuration</div>
+                    <ul>
+                        <li>Platform setup and optimization</li>
+                        <li>Webhook integration establishment (Customer.io → Bubble backend)</li>
+                        <li>Snowflake and Segment integration configuration</li>
+                        <li>Advanced segmentation structure implementation</li>
+                    </ul>
+                    
+                    <div class="subsection-title">📧 Template & Content Migration</div>
+                    <ul>
+                        <li>Core template recreation and optimization in Customer.io</li>
+                        <li>Email design enhancement and mobile optimization</li>
+                        <li>A/B testing framework establishment</li>
+                        <li>Deliverability optimization implementation</li>
+                    </ul>
+                </div>
+
+                <div class="phase-card">
+                    <div class="phase-title">🚀 Phase 3: Campaign Migration (Week 2-3)</div>
+                    <div class="subsection-title">🎯 Journey Recreation & Enhancement</div>
+                    <ul>
+                        <li><strong>👋 Onboarding Flows:</strong> Enhanced multi-step sequences with improved personalization</li>
+                        <li><strong>💬 Engagement Campaigns:</strong> Optimized feedback and certification flows</li>
+                        <li><strong>💰 Revenue Journeys:</strong> Advanced free trial and upsell sequences with behavioral triggers</li>
+                        <li><strong>📰 Newsletter Automation:</strong> Improved segmentation and targeting capabilities</li>
+                    </ul>
+                </div>
+
+                <div class="phase-card">
+                    <div class="phase-title">✅ Phase 4: Testing & Launch (Week 3)</div>
+                    <div class="subsection-title">🧪 Comprehensive Quality Assurance</div>
+                    <ul>
+                        <li>End-to-end journey testing across all user segments</li>
+                        <li>Integration functionality validation</li>
+                        <li>Data accuracy verification</li>
+                        <li>Performance benchmarking</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Timeline -->
+            <div class="content-section" id="timeline">
+                <h2 class="section-title">⏰ Project Timeline & Milestones</h2>
+
+                <div class="highlight-box">
+                    <h3>🎯 3-Week Delivery Schedule</h3>
+                    <p>Structured approach to meet the October deadline with zero disruption</p>
+                </div>
+
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <h4>📅 Week 1: Foundation</h4>
+                        <ul>
+                            <li><strong>Day 1-2:</strong> Discovery and current state documentation</li>
+                            <li><strong>Day 3-4:</strong> Customer.io setup and basic configuration</li>
+                            <li><strong>Day 5-7:</strong> Core integration establishment and testing</li>
+                        </ul>
+                        <div style="background: #e8f5e8; padding: 1rem; border-radius: 5px; margin: 1rem 0;">
+                            <strong>✅ Milestone:</strong> Infrastructure ready
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h4>📅 Week 2: Build</h4>
+                        <ul>
+                            <li><strong>Day 8-10:</strong> Template migration and campaign recreation</li>
+                            <li><strong>Day 11-12:</strong> Journey mapping and workflow implementation</li>
+                            <li><strong>Day 13-14:</strong> Advanced feature configuration and testing</li>
+                        </ul>
+                        <div style="background: #e8f5e8; padding: 1rem; border-radius: 5px; margin: 1rem 0;">
+                            <strong>✅ Milestone:</strong> All campaigns migrated and tested
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h4>📅 Week 3: Launch</h4>
+                        <ul>
+                            <li><strong>Day 15-17:</strong> Comprehensive testing and optimization</li>
+                            <li><strong>Day 18-19:</strong> Phased migration execution</li>
+                            <li><strong>Day 20-21:</strong> Final validation and Iterable sunset</li>
+                        </ul>
+                        <div style="background: #e8f5e8; padding: 1rem; border-radius: 5px; margin: 1rem 0;">
+                            <strong>✅ Milestone:</strong> Live migration completed, Iterable discontinued
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Investment -->
+            <div class="content-section" id="investment">
+                <h2 class="section-title">💰 Investment & Resource Allocation</h2>
+
+                <div class="price-highlight">
+                    💎 Project Investment: $8,000 USD
+                </div>
+
+                <div class="subsection-title">👥 Resource Deployment</div>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h4>👨‍💼 Senior Migration Specialist</h4>
+                        <p>End-to-end project leadership</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>🔧 Customer.io Technical Expert</h4>
+                        <p>Platform optimization and advanced features</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>🎨 Email Design Team</h4>
+                        <p>Template enhancement and mobile optimization</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>🔗 Integration Specialist</h4>
+                        <p>Webhook and API connectivity</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>🧪 QA Engineer</h4>
+                        <p>Comprehensive testing and validation</p>
+                    </div>
+                </div>
+
+                <div class="subsection-title">📦 Included Services</div>
+                <ul>
+                    <li>✅ Complete platform migration and setup</li>
+                    <li>✅ All campaign and journey recreation</li>
+                    <li>✅ Template design and optimization</li>
+                    <li>✅ Integration configuration and testing</li>
+                    <li>✅ 30-day post-launch support and optimization</li>
+                </ul>
+            </div>
+
+            <!-- Why OptiBlack -->
+            <div class="content-section" id="expertise">
+                <h2 class="section-title">⭐ Why OptiBlack for Your Migration</h2>
+
+                <div class="subsection-title">🏆 Proven Expertise</div>
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <span class="metric-number">50+</span>
+                        <div>Email Platform Migrations</div>
+                    </div>
+                    <div class="metric-card">
+                        <span class="metric-number">100%</span>
+                        <div>Success Rate</div>
+                    </div>
+                    <div class="metric-card">
+                        <span class="metric-number">24/7</span>
+                        <div>Support Availability</div>
+                    </div>
+                    <div class="metric-card">
+                        <span class="metric-number">0</span>
+                        <div>Downtime Guarantee</div>
+                    </div>
+                </div>
+
+                <div class="subsection-title">🚀 Dedicated Resources</div>
+                <ul>
+                    <li><strong>⚡ Immediate Availability:</strong> Full team ready to start immediately</li>
+                    <li><strong>🎨 Extra Design Capacity:</strong> Additional email designers for rapid template creation</li>
+                    <li><strong>📊 Project Management:</strong> Dedicated project leadership ensuring timeline adherence</li>
+                    <li><strong>🔧 24/7 Support:</strong> Round-the-clock availability during critical migration phases</li>
+                </ul>
+
+                <div class="subsection-title">🛡️ Risk Mitigation</div>
+                <ul>
+                    <li><strong>⏰ Zero Downtime Guarantee:</strong> Seamless transition with no service interruption</li>
+                    <li><strong>📊 Data Integrity Assurance:</strong> 100% data accuracy with comprehensive validation</li>
+                    <li><strong>🔄 Rollback Capabilities:</strong> Complete contingency planning for any scenario</li>
+                    <li><strong>📈 Performance Improvement:</strong> Enhanced deliverability and engagement metrics</li>
+                </ul>
+            </div>
+
+            <!-- Expected Outcomes -->
+            <div class="content-section" id="outcomes">
+                <h2 class="section-title">🎯 Expected Outcomes</h2>
+
+                <div class="subsection-title">⚡ Immediate Benefits</div>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h4>🔄 Seamless Migration</h4>
+                        <p>Zero disruption to current email operations</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>📧 Enhanced Deliverability</h4>
+                        <p>Improved inbox placement and engagement rates</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>🚀 Advanced Capabilities</h4>
+                        <p>Access to Customer.io's superior automation features</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>💰 Cost Optimization</h4>
+                        <p>Reduced platform costs with improved functionality</p>
+                    </div>
+                </div>
+
+                <div class="subsection-title">📈 Long-term Value</div>
+                <ul>
+                    <li><strong>📊 Scalability:</strong> Infrastructure ready for continued 100K+ monthly user growth</li>
+                    <li><strong>🤖 Automation Enhancement:</strong> Advanced behavioral triggers and personalization</li>
+                    <li><strong>📈 Analytics Improvement:</strong> Superior reporting and optimization capabilities</li>
+                    <li><strong>🔗 Integration Flexibility:</strong> Enhanced connectivity with your existing tech stack</li>
+                </ul>
+
+                <div class="highlight-box">
+                    <h3>🎉 Success Metrics We'll Track</h3>
+                    <ul style="list-style: none; padding: 0;">
+                        <li>📊 Email deliverability rates</li>
+                        <li>👥 User engagement improvements</li>
+                        <li>⚡ Campaign performance optimization</li>
+                        <li>🔄 Data accuracy and integrity</li>
+                        <li>⏱️ System response times</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Next Steps -->
+            <div class="content-section" id="next-steps">
+                <h2 class="section-title">🚀 Next Steps</h2>
+
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <h4>1️⃣ Immediate Kickoff</h4>
+                        <p>Project initiation within 48 hours of approval</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>2️⃣ Discovery Session</h4>
+                        <p>Comprehensive current state documentation</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>3️⃣ Migration Plan Finalization</h4>
+                        <p>Detailed timeline and milestone confirmation</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>4️⃣ Resource Deployment</h4>
+                        <p>Full team activation and Customer.io environment setup</p>
+                    </div>
+                </div>
+
+                <div class="cta-section">
+                    <h3>🎯 Ready to Begin Immediately</h3>
+                    <p>Upon your approval to meet the October deadline</p>
+                    <button class="cta-button">Start Your Migration Today!</button>
+                </div>
+
+                <div class="subsection-title">📞 Contact Information</div>
+                <div class="highlight-box">
+                    <h4>OptiBlack Migration Team</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li>📧 <strong>Project Leadership:</strong> Immediate availability for kickoff discussion</li>
+                        <li>🔧 <strong>Technical Team:</strong> Ready for discovery and planning session</li>
+                        <li>⏰ <strong>Timeline Commitment:</strong> 3-week delivery guarantee</li>
+                    </ul>
+                </div>
+
+                <div style="text-align: center; font-style: italic; color: #666; margin: 2rem 0;">
+                    <p>Let's ensure your migration success and unlock the full potential of your martech transformation. 🚀</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showSection(sectionId, clickedTab) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(section => section.classList.remove('active'));
+            
+            // Remove active class from all tabs
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Add active class to clicked tab
+            if (clickedTab) {
+                clickedTab.classList.add('active');
+            } else {
+                // Fallback: find the tab by onclick attribute
+                const targetTab = document.querySelector(`[onclick*="${sectionId}"]`);
+                if (targetTab) {
+                    targetTab.classList.add('active');
+                }
+            }
+            
+            // Update progress bar
+            const allTabs = document.querySelectorAll('.tab');
+            const activeIndex = Array.from(allTabs).findIndex(tab => tab.classList.contains('active'));
+            const progressBar = document.querySelector('.progress-bar');
+            if (progressBar) {
+                const progress = ((activeIndex + 1) / allTabs.length) * 100;
+                progressBar.style.width = progress + '%';
+            }
+        }
+
+        // Add smooth scrolling and animations
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add fade-in animation to metric cards
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all metric cards and feature cards
+            document.querySelectorAll('.metric-card, .feature-card, .phase-card').forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(card);
+            });
+
+            // Add click animation to CTA buttons
+            document.querySelectorAll('.cta-button').forEach(button => {
+                button.addEventListener('click', function() {
+                    this.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        this.style.transform = 'translateY(-3px)';
+                    }, 150);
+                });
+            });
+
+            // Add counter animation for metrics
+            function animateCounter(element, target) {
+                let current = 0;
+                const increment = target / 50;
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        element.textContent = target;
+                        clearInterval(timer);
+                    } else {
+                        element.textContent = Math.floor(current);
+                    }
+                }, 30);
+            }
+
+            // Animate numbers when they come into view
+            const numberObserver = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting && !entry.target.classList.contains('animated')) {
+                        const text = entry.target.textContent;
+                        const number = parseFloat(text.replace(/[^\d.]/g, ''));
+                        if (!isNaN(number)) {
+                            entry.target.classList.add('animated');
+                            animateCounter(entry.target, number);
+                        }
+                    }
+                });
+            });
+
+            document.querySelectorAll('.metric-number').forEach(number => {
+                numberObserver.observe(number);
+            });
+
+            // Add keyboard navigation
+            document.addEventListener('keydown', function(e) {
+                const tabs = document.querySelectorAll('.tab');
+                const activeTab = document.querySelector('.tab.active');
+                const currentIndex = Array.from(tabs).indexOf(activeTab);
+                
+                if (e.key === 'ArrowRight' && currentIndex < tabs.length - 1) {
+                    const nextTab = tabs[currentIndex + 1];
+                    const sectionId = nextTab.getAttribute('onclick').match(/'([^']+)'/)[1];
+                    showSection(sectionId, nextTab);
+                } else if (e.key === 'ArrowLeft' && currentIndex > 0) {
+                    const prevTab = tabs[currentIndex - 1];
+                    const sectionId = prevTab.getAttribute('onclick').match(/'([^']+)'/)[1];
+                    showSection(sectionId, prevTab);
+                }
+            });
+
+            // Add progress indicator
+            function createProgressIndicator() {
+                const progressContainer = document.createElement('div');
+                progressContainer.className = 'progress-container';
+                progressContainer.style.cssText = `
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 4px;
+                    background: rgba(255,255,255,0.3);
+                    z-index: 1000;
+                `;
+                
+                const progressBar = document.createElement('div');
+                progressBar.className = 'progress-bar';
+                progressBar.style.cssText = `
+                    height: 100%;
+                    background: linear-gradient(90deg, #74b9ff, #0984e3);
+                    width: 0%;
+                    transition: width 0.3s ease;
+                `;
+                
+                progressContainer.appendChild(progressBar);
+                document.body.appendChild(progressContainer);
+                
+                // Initialize with first tab
+                progressBar.style.width = (1 / document.querySelectorAll('.tab').length) * 100 + '%';
+            }
+
+            createProgressIndicator();
+
+            // Add floating action button for contact
+            function createFloatingButton() {
+                const fab = document.createElement('div');
+                fab.className = 'floating-button';
+                fab.innerHTML = '💬';
+                fab.style.cssText = `
+                    position: fixed;
+                    bottom: 30px;
+                    right: 30px;
+                    width: 60px;
+                    height: 60px;
+                    background: linear-gradient(135deg, #fd79a8, #fdcb6e);
+                    border-radius: 50%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 24px;
+                    cursor: pointer;
+                    box-shadow: 0 4px 20px rgba(253, 121, 168, 0.4);
+                    transition: all 0.3s ease;
+                    z-index: 1000;
+                `;
+                
+                fab.addEventListener('mouseenter', function() {
+                    this.style.transform = 'scale(1.1)';
+                    this.style.boxShadow = '0 6px 25px rgba(253, 121, 168, 0.6)';
+                });
+                
+                fab.addEventListener('mouseleave', function() {
+                    this.style.transform = 'scale(1)';
+                    this.style.boxShadow = '0 4px 20px rgba(253, 121, 168, 0.4)';
+                });
+                
+                fab.addEventListener('click', function() {
+                    const nextStepsTab = document.querySelector('.tab[onclick*="next-steps"]');
+                    showSection('next-steps', nextStepsTab);
+                });
+                
+                document.body.appendChild(fab);
+            }
+
+            createFloatingButton();
+        });
+    </script>
+</body>
+</html>
